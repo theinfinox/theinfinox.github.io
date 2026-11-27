@@ -203,91 +203,298 @@
     </section>
 
     <!-- Projects Section -->
-    <section class="flex flex-col gap-2 scroll-mt-6" id="projects">
+    <section class="flex flex-col gap-3 scroll-mt-6" id="projects">
+      <!-- Section Header with Core Focus -->
       <div class="flex items-center justify-between">
-        <h2 class="text-[10px] uppercase tracking-wider text-zinc-500 font-medium">PROJECTS</h2>
-        <span class="text-[10px] text-zinc-600 font-mono">06 selected</span>
+        <div class="flex items-center gap-1.5">
+          <h2 class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">CORE SYSTEMS &amp; ARCHITECTURE</h2>
+          <span class="text-[9px] px-1 py-0.2 rounded border border-zinc-800 bg-zinc-900/60 text-emerald-400 font-mono">primary</span>
+        </div>
+        <span class="text-[10px] text-zinc-600 font-mono">09 core</span>
       </div>
+
+      <!-- Core Projects List -->
       <div class="flex flex-col divide-y divide-zinc-800/60 border-t border-b border-zinc-800/60">
-        <!-- Project 1 -->
+        <!-- Core 1: Project Haajar -->
         <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://github.com/theinfinox/project_haajar_app" rel="noreferrer" target="_blank">
           <div class="flex flex-col min-w-0 pr-4">
             <div class="flex items-baseline gap-2">
-              <span class="text-[11px] text-zinc-200 font-medium group-hover:text-white transition-colors">Project Haajar</span>
-              <span class="text-[10px] text-zinc-500 truncate">Flutter, React, Appwrite, SES</span>
+              <span class="text-[11px] text-zinc-100 font-medium group-hover:text-white transition-colors">Project Haajar</span>
+              <span class="text-[10px] text-zinc-500 truncate font-mono">Flutter, React, Appwrite, SES</span>
             </div>
-            <p class="text-[10px] text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5">
-              Smart College Management System backed by AWS SES &amp; PiCloud
+            <p class="text-[10px] text-zinc-400 group-hover:text-zinc-300 transition-colors mt-0.5 leading-relaxed">
+              Smart College Management System backed by AWS SES &amp; PiCloud telemetry
             </p>
           </div>
           <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
         </a>
-        <!-- Project 2 -->
+
+        <!-- Core 2: PiCloud -->
         <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://info.govindsr.me/" rel="noreferrer" target="_blank">
           <div class="flex flex-col min-w-0 pr-4">
             <div class="flex items-baseline gap-2">
-              <span class="text-[11px] text-zinc-200 font-medium group-hover:text-white transition-colors">PiCloud</span>
-              <span class="text-[10px] text-zinc-500 truncate">Docker, Raspberry Pi, Zero Trust</span>
+              <span class="text-[11px] text-zinc-100 font-medium group-hover:text-white transition-colors">PiCloud</span>
+              <span class="text-[10px] text-zinc-500 truncate font-mono">Docker, Raspberry Pi, Zero Trust</span>
             </div>
-            <p class="text-[10px] text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5">
-              Self-hosted server stack with live WebSocket telemetry
+            <p class="text-[10px] text-zinc-400 group-hover:text-zinc-300 transition-colors mt-0.5 leading-relaxed">
+              Self-hosted server stack broadcasting live 1-Hz WebSocket hardware telemetry
             </p>
           </div>
           <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
         </a>
-        <!-- Project 3 -->
+
+        <!-- Core 3: Transit Master -->
         <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://github.com/transitmaster/transitmaster.github.io" rel="noreferrer" target="_blank">
           <div class="flex flex-col min-w-0 pr-4">
             <div class="flex items-baseline gap-2">
-              <span class="text-[11px] text-zinc-200 font-medium group-hover:text-white transition-colors">Transit Master</span>
-              <span class="text-[10px] text-zinc-500 truncate">Azure VM, Node.js, NFC</span>
+              <span class="text-[11px] text-zinc-100 font-medium group-hover:text-white transition-colors">Transit Master</span>
+              <span class="text-[10px] text-zinc-500 truncate font-mono">Azure VM, Node.js, NFC</span>
             </div>
-            <p class="text-[10px] text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5">
-              Urban mobility NFC smart-card transit architecture
+            <p class="text-[10px] text-zinc-400 group-hover:text-zinc-300 transition-colors mt-0.5 leading-relaxed">
+              Urban mobility NFC smart-card transit &amp; automated cloud ticketing architecture
             </p>
           </div>
           <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
         </a>
-        <!-- Project 4 -->
+
+        <!-- Core 4: RINK Instruments Platform -->
+        <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://github.com/theinfinox/rink-instruments" rel="noreferrer" target="_blank">
+          <div class="flex flex-col min-w-0 pr-4">
+            <div class="flex items-baseline gap-2">
+              <span class="text-[11px] text-zinc-100 font-medium group-hover:text-white transition-colors">RINK Instruments Platform</span>
+              <span class="text-[10px] text-zinc-500 truncate font-mono">Next.js, Serverless Cron, KSUM</span>
+            </div>
+            <p class="text-[10px] text-zinc-400 group-hover:text-zinc-300 transition-colors mt-0.5 leading-relaxed">
+              Research innovation portal &amp; automated Git data pipeline for Kerala Startup Mission
+            </p>
+          </div>
+          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+        </a>
+
+        <!-- Core 5: Ente Photos Automated Installer -->
+        <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://github.com/theinfinox/ente-installer" rel="noreferrer" target="_blank">
+          <div class="flex flex-col min-w-0 pr-4">
+            <div class="flex items-baseline gap-2">
+              <span class="text-[11px] text-zinc-100 font-medium group-hover:text-white transition-colors">Ente Photos Auto-Installer</span>
+              <span class="text-[10px] text-zinc-500 truncate font-mono">Docker, Traefik, Bash</span>
+            </div>
+            <p class="text-[10px] text-zinc-400 group-hover:text-zinc-300 transition-colors mt-0.5 leading-relaxed">
+              Automated, production-hardened self-hosting suite for Ente Photos &amp; Auth
+            </p>
+          </div>
+          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+        </a>
+
+        <!-- Core 6: ESP32 Attendance Hardware -->
+        <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://github.com/theinfinox/attendance-esp32" rel="noreferrer" target="_blank">
+          <div class="flex flex-col min-w-0 pr-4">
+            <div class="flex items-baseline gap-2">
+              <span class="text-[11px] text-zinc-100 font-medium group-hover:text-white transition-colors">ESP32 Attendance Hardware</span>
+              <span class="text-[10px] text-zinc-500 truncate font-mono">C++, ESP32, RFID/NFC, OLED</span>
+            </div>
+            <p class="text-[10px] text-zinc-400 group-hover:text-zinc-300 transition-colors mt-0.5 leading-relaxed">
+              Embedded microcontroller logging client pairing RFID/NFC badges with cloud attendance
+            </p>
+          </div>
+          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+        </a>
+
+        <!-- Core 7: LAN Media Controller -->
         <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://github.com/theinfinox/pc-media-control-lan" rel="noreferrer" target="_blank">
           <div class="flex flex-col min-w-0 pr-4">
             <div class="flex items-baseline gap-2">
-              <span class="text-[11px] text-zinc-200 font-medium group-hover:text-white transition-colors">LAN Media Controller</span>
-              <span class="text-[10px] text-zinc-500 truncate">Node.js, WebSockets</span>
+              <span class="text-[11px] text-zinc-100 font-medium group-hover:text-white transition-colors">LAN Media Controller</span>
+              <span class="text-[10px] text-zinc-500 truncate font-mono">Node.js, WebSockets, LAN</span>
             </div>
-            <p class="text-[10px] text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5">
-              Local network remote playback controller for workstation media
+            <p class="text-[10px] text-zinc-400 group-hover:text-zinc-300 transition-colors mt-0.5 leading-relaxed">
+              Local network remote playback controller for workstation media systems
             </p>
           </div>
           <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
         </a>
-        <!-- Project 5 -->
+
+        <!-- Core 8: Smart Drip Irrigation -->
         <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://youtu.be/qXbrW9apR3U" rel="noreferrer" target="_blank">
           <div class="flex flex-col min-w-0 pr-4">
             <div class="flex items-baseline gap-2">
-              <span class="text-[11px] text-zinc-200 font-medium group-hover:text-white transition-colors">Smart Drip Irrigation</span>
-              <span class="text-[10px] text-zinc-500 truncate">NodeMCU, Blynk, IFTTT</span>
+              <span class="text-[11px] text-zinc-100 font-medium group-hover:text-white transition-colors">Smart Drip Irrigation</span>
+              <span class="text-[10px] text-zinc-500 truncate font-mono">NodeMCU, Blynk, IFTTT</span>
             </div>
-            <p class="text-[10px] text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5">
-              Automated agricultural system with Google Assistant control
+            <p class="text-[10px] text-zinc-400 group-hover:text-zinc-300 transition-colors mt-0.5 leading-relaxed">
+              Automated agricultural irrigation controller with Google Assistant voice automation
             </p>
           </div>
           <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
         </a>
-        <!-- Project 6 -->
+
+        <!-- Core 9: Customized Alexa -->
         <div class="py-2 flex items-baseline justify-between">
           <div class="flex flex-col min-w-0 pr-4">
             <div class="flex items-baseline gap-2">
               <span class="text-[11px] text-zinc-400 font-medium">Customized Alexa</span>
-              <span class="text-[10px] text-zinc-600">Alexa SDK, Raspberry Pi</span>
+              <span class="text-[10px] text-zinc-600 truncate font-mono">Alexa SDK, Raspberry Pi</span>
             </div>
-            <p class="text-[10px] text-zinc-600 mt-0.5">
-              Voice-driven campus inquiries and COVID room automation
+            <p class="text-[10px] text-zinc-600 mt-0.5 leading-relaxed">
+              Voice-driven campus inquiries and COVID automated room sanitation
             </p>
           </div>
           <span class="text-[10px] text-zinc-600 font-mono flex-shrink-0">[archived]</span>
         </div>
       </div>
+
+      <!-- Vibe-Architectured & Micro-Apps (Differentiated collapsible fleet) -->
+      <details class="group flex flex-col gap-2 pt-1">
+        <summary class="flex items-center justify-between cursor-pointer list-none select-none text-[10px] uppercase tracking-wider text-zinc-500 font-medium hover:text-zinc-300 transition-colors">
+          <div class="flex items-center gap-1.5">
+            <span class="text-emerald-400/80 group-open:rotate-90 transition-transform font-mono inline-block">▸</span>
+            <span>VIBE-ARCHITECTURED &amp; UTILITIES</span>
+            <span class="text-[8.5px] px-1 py-0.2 rounded border border-zinc-800 text-zinc-500 font-mono lowercase">vibe-coded</span>
+          </div>
+          <span class="text-[9.5px] text-zinc-600 font-mono group-open:hidden">[+ 10 micro-apps]</span>
+          <span class="text-[9.5px] text-zinc-600 font-mono hidden group-open:inline">[-]</span>
+        </summary>
+        <div class="flex flex-col divide-y divide-zinc-800/60 border-t border-b border-zinc-800/60 pt-0.5">
+          <!-- Vibe 1: Gemini Math Exporter -->
+          <div class="py-2 flex items-baseline justify-between">
+            <div class="flex flex-col min-w-0 pr-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-[11px] text-zinc-300 font-medium">Gemini Math Exporter</span>
+                <span class="text-[10px] text-zinc-500 truncate font-mono">Chrome Extension, KaTeX, jsPDF</span>
+              </div>
+              <p class="text-[10px] text-zinc-500 mt-0.5 leading-relaxed">
+                Extracts, normalizes, and exports math-heavy AI chat conversations into clean Markdown and study-ready PDFs
+              </p>
+            </div>
+            <span class="text-[9.5px] text-zinc-600 font-mono flex-shrink-0">// extension</span>
+          </div>
+
+          <!-- Vibe 2: KTU Exam Calendar 2026-2027 -->
+          <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://github.com/theinfinox/exam-ktu-2027" rel="noreferrer" target="_blank">
+            <div class="flex flex-col min-w-0 pr-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-[11px] text-zinc-300 font-medium group-hover:text-white transition-colors">KTU Exam Calendar 2026–2027</span>
+                <span class="text-[10px] text-zinc-500 truncate font-mono">PWA, React, Tailwind</span>
+              </div>
+              <p class="text-[10px] text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5 leading-relaxed">
+                B.Tech exam schedule tracker with date modification and rewrite/supplementary planning
+              </p>
+            </div>
+            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          </a>
+
+          <!-- Vibe 3: KTU Fast Sync Results PWA -->
+          <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://github.com/theinfinox/kturesults-pwa" rel="noreferrer" target="_blank">
+            <div class="flex flex-col min-w-0 pr-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-[11px] text-zinc-300 font-medium group-hover:text-white transition-colors">KTU Fast Sync Results PWA</span>
+                <span class="text-[10px] text-zinc-500 truncate font-mono">PWA, TypeScript, IndexedDB</span>
+              </div>
+              <p class="text-[10px] text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5 leading-relaxed">
+                Offline-first fast sync engine for CGPA/SGPA computation, comeback projections, and grade forecasting
+              </p>
+            </div>
+            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          </a>
+
+          <!-- Vibe 4: BookMyShow Flash Tracker -->
+          <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://github.com/theinfinox/BMS-tracker-hosted" rel="noreferrer" target="_blank">
+            <div class="flex flex-col min-w-0 pr-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-[11px] text-zinc-300 font-medium group-hover:text-white transition-colors">BookMyShow Flash Tracker</span>
+                <span class="text-[10px] text-zinc-500 truncate font-mono">Node.js, Puppeteer, WhatsApp</span>
+              </div>
+              <p class="text-[10px] text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5 leading-relaxed">
+                Automated cinema seat availability discovery with WhatsApp flash alerts
+              </p>
+            </div>
+            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          </a>
+
+          <!-- Vibe 5: CertifyBulk -->
+          <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://github.com/theinfinox/certifyBulk" rel="noreferrer" target="_blank">
+            <div class="flex flex-col min-w-0 pr-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-[11px] text-zinc-300 font-medium group-hover:text-white transition-colors">CertifyBulk</span>
+                <span class="text-[10px] text-zinc-500 truncate font-mono">Vanilla JS, Canvas, PWA</span>
+              </div>
+              <p class="text-[10px] text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5 leading-relaxed">
+                Zero-server client-side engine generating mass high-resolution event certificates locally in browser
+              </p>
+            </div>
+            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          </a>
+
+          <!-- Vibe 6: KTU CGPA Analyzer Extension -->
+          <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://github.com/theinfinox/CGPA-extension-KTU" rel="noreferrer" target="_blank">
+            <div class="flex flex-col min-w-0 pr-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-[11px] text-zinc-300 font-medium group-hover:text-white transition-colors">KTU CGPA Analyzer Extension</span>
+                <span class="text-[10px] text-zinc-500 truncate font-mono">Chrome Extension, Manifest V3</span>
+              </div>
+              <p class="text-[10px] text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5 leading-relaxed">
+                Browser extension that scrapes the university student portal to verify credits, CGPA, and backlog statistics
+              </p>
+            </div>
+            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          </a>
+
+          <!-- Vibe 7: Trip Notify -->
+          <div class="py-2 flex items-baseline justify-between">
+            <div class="flex flex-col min-w-0 pr-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-[11px] text-zinc-300 font-medium">Trip Notify</span>
+                <span class="text-[10px] text-zinc-500 truncate font-mono">Flutter, Node.js, Webhooks</span>
+              </div>
+              <p class="text-[10px] text-zinc-500 mt-0.5 leading-relaxed">
+                Cross-platform travel companion providing real-time transit and itinerary alert broadcasts
+              </p>
+            </div>
+            <span class="text-[9.5px] text-zinc-600 font-mono flex-shrink-0">// mobile</span>
+          </div>
+
+          <!-- Vibe 8: Census Field Survey App -->
+          <a class="group py-2 flex items-baseline justify-between transition-colors" href="https://github.com/theinfinox/census-app" rel="noreferrer" target="_blank">
+            <div class="flex flex-col min-w-0 pr-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-[11px] text-zinc-300 font-medium group-hover:text-white transition-colors">Census Field Survey App</span>
+                <span class="text-[10px] text-zinc-500 truncate font-mono">PWA, IndexedDB, Forms</span>
+              </div>
+              <p class="text-[10px] text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5 leading-relaxed">
+                Offline-first demographic field survey and household census collection PWA
+              </p>
+            </div>
+            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          </a>
+
+          <!-- Vibe 9: Live Broadcast Election OCR -->
+          <div class="py-2 flex items-baseline justify-between">
+            <div class="flex flex-col min-w-0 pr-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-[11px] text-zinc-300 font-medium">Live Broadcast Election OCR</span>
+                <span class="text-[10px] text-zinc-500 truncate font-mono">Chrome Extension, Tesseract.js</span>
+              </div>
+              <p class="text-[10px] text-zinc-500 mt-0.5 leading-relaxed">
+                Automated video stream frame sampling with client-side OCR for live tally monitoring
+              </p>
+            </div>
+            <span class="text-[9.5px] text-zinc-600 font-mono flex-shrink-0">// extension</span>
+          </div>
+
+          <!-- Vibe 10: SSCBot Gemini Assistant -->
+          <div class="py-2 flex items-baseline justify-between">
+            <div class="flex flex-col min-w-0 pr-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-[11px] text-zinc-300 font-medium">SSCBot Gemini Assistant</span>
+                <span class="text-[10px] text-zinc-500 truncate font-mono">Python, Gemini Pro, Telegram</span>
+              </div>
+              <p class="text-[10px] text-zinc-500 mt-0.5 leading-relaxed">
+                Private AI study assistant for competitive exam preparation and syllabus QA
+              </p>
+            </div>
+            <span class="text-[9.5px] text-zinc-600 font-mono flex-shrink-0">// bot</span>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- Experience Timeline Section (Collapsible) -->
