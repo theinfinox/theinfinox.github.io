@@ -113,46 +113,46 @@
             <span class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-zinc-500 group-hover:text-emerald-400">↗</span>
           </a>
         </div>
-        <div class="rounded border border-zinc-800 bg-[#0d0d10] p-2.5 text-[10.5px] font-mono flex flex-col gap-2 transition-shadow duration-300" id="telemetry-card">
+        <div class="rounded border border-zinc-800 bg-[#0d0d10] p-2.5 text-[10.5px] font-mono flex flex-col gap-2 transition-all duration-500 ease-out" id="telemetry-card">
           <!-- Live status bar -->
           <div class="flex items-center justify-between border-b border-zinc-800/80 pb-1.5">
             <div class="flex items-center gap-2">
               <span class="relative flex h-2 w-2" id="telemetry-status-container">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" id="telemetry-ping-pulse"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" id="telemetry-ping-dot"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 transition-colors duration-500" id="telemetry-ping-dot"></span>
               </span>
-              <span aria-live="polite" class="text-zinc-200 text-[10.5px]" id="telemetry-stream-status">stream: connecting...</span>
+              <span aria-live="polite" class="text-zinc-200 text-[10.5px] transition-colors duration-500" id="telemetry-stream-status">stream: connecting...</span>
             </div>
-            <span class="text-[10px] text-zinc-500 tabular-nums" id="telemetry-uptime">uptime: --</span>
+            <span class="text-[10px] text-zinc-500 tabular-nums transition-colors duration-300" id="telemetry-uptime">uptime: --</span>
           </div>
           <!-- Metrics Grid (4-across on tablet/wide mobile, clean 2x2 inside desktop sticky sidebar) -->
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-1.5 pt-0.5 text-[10px]">
-            <div class="relative overflow-hidden flex flex-col bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60">
-              <svg aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-5 opacity-25 transition-opacity duration-300" id="cpu-sparkline-svg" preserveAspectRatio="none" viewBox="0 0 100 24">
-                <polyline fill="none" id="cpu-sparkline" points="" stroke="#34d399" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25"></polyline>
+            <div class="relative overflow-hidden flex flex-col bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60 transition-colors duration-300">
+              <svg aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-5 opacity-25 transition-opacity duration-500 ease-out" id="cpu-sparkline-svg" preserveAspectRatio="none" viewBox="0 0 100 24">
+                <path d="" fill="none" id="cpu-sparkline" stroke="#34d399" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25"></path>
               </svg>
               <span class="relative z-10 text-zinc-500 text-[9px] uppercase" id="telemetry-cpu-label">CPU (4 Cores)</span>
-              <span class="relative z-10 text-zinc-200 font-medium text-[10.5px] mt-0.5 tabular-nums" id="telemetry-cpu-val">--% <span class="text-zinc-500 text-[9px]">avg</span></span>
+              <span class="relative z-10 text-zinc-200 font-medium text-[10.5px] mt-0.5 tabular-nums transition-colors duration-300" id="telemetry-cpu-val"><span id="telemetry-cpu-num">--%</span> <span class="text-zinc-500 text-[9px]">avg</span></span>
             </div>
-            <div class="flex flex-col bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60">
+            <div class="flex flex-col bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60 transition-colors duration-300">
               <span class="text-zinc-500 text-[9px] uppercase">RAM Usage</span>
-              <span class="text-zinc-200 font-medium text-[10.5px] mt-0.5 tabular-nums" id="telemetry-ram-val">-- <span class="text-zinc-500 text-[9px]">/ 4.0GB</span></span>
+              <span class="text-zinc-200 font-medium text-[10.5px] mt-0.5 tabular-nums transition-colors duration-300" id="telemetry-ram-val"><span id="telemetry-ram-num">--</span> <span class="text-zinc-500 text-[9px]" id="telemetry-ram-unit">/ 4.0GB</span></span>
             </div>
-            <div class="flex flex-col bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60">
+            <div class="flex flex-col bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60 transition-colors duration-300">
               <span class="text-zinc-500 text-[9px] uppercase">Thermal</span>
-              <span class="text-emerald-400 font-medium text-[10.5px] mt-0.5 tabular-nums" id="telemetry-temp-val">--°C</span>
+              <span class="text-emerald-400 font-medium text-[10.5px] mt-0.5 tabular-nums transition-colors duration-500 ease-out" id="telemetry-temp-val">--°C</span>
             </div>
-            <div class="flex flex-col bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60">
+            <div class="flex flex-col bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60 transition-colors duration-300">
               <span class="text-zinc-500 text-[9px] uppercase">Services</span>
-              <span class="text-zinc-200 font-medium text-[10.5px] mt-0.5 tabular-nums" id="telemetry-services-val">--/-- <span class="text-emerald-400 text-[9px]">healthy</span></span>
+              <span class="text-zinc-200 font-medium text-[10.5px] mt-0.5 tabular-nums transition-colors duration-300" id="telemetry-services-val"><span id="telemetry-services-num">--/--</span> <span class="text-emerald-400 text-[9px] transition-colors duration-500" id="telemetry-services-state">healthy</span></span>
             </div>
           </div>
           <!-- Network I/O ticker -->
           <div class="flex items-center justify-between text-[10px] text-zinc-500 pt-0.5">
             <span class="flex items-center gap-2 font-mono">
-              <span class="tabular-nums" id="telemetry-rx"><span class="text-emerald-400/80">↓</span> -- B/s</span>
+              <span class="tabular-nums transition-colors duration-300" id="telemetry-rx"><span class="text-emerald-400/80">↓</span> <span id="telemetry-rx-num">-- B/s</span></span>
               <span class="text-zinc-700">·</span>
-              <span class="tabular-nums" id="telemetry-tx"><span class="text-emerald-400/80">↑</span> -- B/s</span>
+              <span class="tabular-nums transition-colors duration-300" id="telemetry-tx"><span class="text-emerald-400/80">↑</span> <span id="telemetry-tx-num">-- B/s</span></span>
             </span>
             <a class="text-zinc-400 hover:text-white transition-colors underline decoration-wavy decoration-emerald-400/55 hover:decoration-emerald-400 decoration-[1.25px] underline-offset-[3px] text-[10px]" href="https://info.govindsr.me/" rel="noreferrer" target="_blank">
               open full telemetry feed ↗
@@ -652,14 +652,14 @@
       yrEl.textContent = new Date().getFullYear();
     }
 
-    // PiCloud Live Telemetry WebSocket
+    // PiCloud Live Telemetry WebSocket (Smooth Eased Readouts & Curve Sparkline)
     (function initTelemetry() {
       const WS_URL = 'wss://serverws.govindsr.me/';
       let ws = null;
       let reconnectTimer = null;
       let backoffDelay = 2000;
       const MAX_CPU_SAMPLES = 30;
-      const cpuSamples = [];
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const els = {
         pingPulse: document.getElementById('telemetry-ping-pulse'),
@@ -668,34 +668,168 @@
         nodeLabel: document.getElementById('telemetry-node-label'),
         uptime: document.getElementById('telemetry-uptime'),
         cpuLabel: document.getElementById('telemetry-cpu-label'),
-        cpuVal: document.getElementById('telemetry-cpu-val'),
+        cpuNum: document.getElementById('telemetry-cpu-num'),
         cpuSparkSvg: document.getElementById('cpu-sparkline-svg'),
         cpuSpark: document.getElementById('cpu-sparkline'),
-        ramVal: document.getElementById('telemetry-ram-val'),
+        ramNum: document.getElementById('telemetry-ram-num'),
+        ramUnit: document.getElementById('telemetry-ram-unit'),
         tempVal: document.getElementById('telemetry-temp-val'),
-        servicesVal: document.getElementById('telemetry-services-val'),
-        rx: document.getElementById('telemetry-rx'),
-        tx: document.getElementById('telemetry-tx')
+        servicesNum: document.getElementById('telemetry-services-num'),
+        servicesState: document.getElementById('telemetry-services-state'),
+        rxNum: document.getElementById('telemetry-rx-num'),
+        txNum: document.getElementById('telemetry-tx-num')
       };
 
-      function updateSparkline(val) {
-        if (!els.cpuSpark) return;
-        const clamped = Math.min(100, Math.max(0, val));
-        cpuSamples.push(clamped);
-        if (cpuSamples.length > MAX_CPU_SAMPLES) {
-          cpuSamples.shift();
-        }
-        if (cpuSamples.length < 2) return;
+      const tween = {
+        rafId: null,
+        cpu: { cur: null, tgt: null, hasDec: false },
+        ram: { cur: null, tgt: null, decimals: 1, unit: '/ 4.0GB', suffix: '' },
+        temp: { cur: null, tgt: null },
+        rx: { cur: null, tgt: null, raw: null },
+        tx: { cur: null, tgt: null, raw: null },
+        sparkTgt: [],
+        sparkCur: [],
+        ceilCur: 25,
+        ceilTgt: 25
+      };
 
-        // Normalize dynamically so low idle Pi loads (2-6%) still show subtle movement
-        const ceil = Math.max(25, Math.max(...cpuSamples) * 1.15);
-        const lastIdx = cpuSamples.length - 1;
-        const points = cpuSamples.map((v, i) => {
-          const x = (i / lastIdx) * 100;
-          const y = 22 - (v / ceil) * 19; // map into y=[3..22] inside 24px viewBox
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        els.cpuSpark.setAttribute('points', points);
+      function parseBytesRate(str) {
+        if (typeof str === 'number') return str;
+        if (typeof str !== 'string') return null;
+        const m = str.match(/^\s*([\d.]+)\s*(B|KB|MB|GB)\/s\s*$/i);
+        if (!m) return null;
+        const num = parseFloat(m[1]);
+        if (Number.isNaN(num)) return null;
+        const unit = m[2].toUpperCase();
+        const mult = unit === 'GB' ? 1073741824 : unit === 'MB' ? 1048576 : unit === 'KB' ? 1024 : 1;
+        return num * mult;
+      }
+
+      function formatBytesRate(bytes) {
+        if (bytes < 1024) return `${Math.round(Math.max(0, bytes))} B/s`;
+        if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB/s`;
+        return `${(bytes / 1048576).toFixed(2)} MB/s`;
+      }
+
+      function buildSmoothSparkPath(vals, ceil) {
+        const len = vals.length;
+        if (len < 2) return '';
+        const pts = vals.map((v, i) => ({
+          x: (i / (len - 1)) * 100,
+          y: 22 - (v / ceil) * 19
+        }));
+        let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+        for (let i = 1; i < pts.length - 1; i++) {
+          const midX = (pts[i].x + pts[i + 1].x) * 0.5;
+          const midY = (pts[i].y + pts[i + 1].y) * 0.5;
+          d += ` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${midX.toFixed(1)} ${midY.toFixed(1)}`;
+        }
+        const last = pts[pts.length - 1];
+        d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+        return d;
+      }
+
+      function renderTelemetryFrame() {
+        if (els.cpuNum && tween.cpu.cur !== null) {
+          els.cpuNum.textContent = tween.cpu.hasDec
+            ? `${tween.cpu.cur.toFixed(1)}%`
+            : `${Math.round(tween.cpu.cur)}%`;
+        }
+        if (els.ramNum && tween.ram.cur !== null) {
+          els.ramNum.textContent = `${tween.ram.cur.toFixed(tween.ram.decimals)}${tween.ram.suffix}`;
+          if (els.ramUnit) els.ramUnit.textContent = tween.ram.unit;
+        }
+        if (els.tempVal && tween.temp.cur !== null) {
+          els.tempVal.textContent = `${tween.temp.cur.toFixed(1)}°C`;
+        }
+        if (els.rxNum) {
+          if (tween.rx.cur !== null) els.rxNum.textContent = formatBytesRate(tween.rx.cur);
+          else if (tween.rx.raw) els.rxNum.textContent = tween.rx.raw;
+        }
+        if (els.txNum) {
+          if (tween.tx.cur !== null) els.txNum.textContent = formatBytesRate(tween.tx.cur);
+          else if (tween.tx.raw) els.txNum.textContent = tween.tx.raw;
+        }
+        if (els.cpuSpark && tween.sparkCur.length >= 2) {
+          els.cpuSpark.setAttribute('d', buildSmoothSparkPath(tween.sparkCur, tween.ceilCur));
+        }
+      }
+
+      function stepScalar(obj, rate, eps) {
+        if (obj.tgt === null || obj.cur === null) return false;
+        const diff = obj.tgt - obj.cur;
+        if (Math.abs(diff) > eps) {
+          obj.cur += diff * rate;
+          return true;
+        }
+        obj.cur = obj.tgt;
+        return false;
+      }
+
+      function tickTelemetry() {
+        let active = false;
+        active = stepScalar(tween.cpu, 0.14, 0.05) || active;
+        active = stepScalar(tween.ram, 0.14, 0.01) || active;
+        active = stepScalar(tween.temp, 0.12, 0.02) || active;
+        active = stepScalar(tween.rx, 0.14, 1) || active;
+        active = stepScalar(tween.tx, 0.14, 1) || active;
+
+        const ceilDiff = tween.ceilTgt - tween.ceilCur;
+        if (Math.abs(ceilDiff) > 0.05) {
+          tween.ceilCur += ceilDiff * 0.12;
+          active = true;
+        } else {
+          tween.ceilCur = tween.ceilTgt;
+        }
+
+        for (let i = 0; i < tween.sparkTgt.length; i++) {
+          const d = tween.sparkTgt[i] - tween.sparkCur[i];
+          if (Math.abs(d) > 0.05) {
+            tween.sparkCur[i] += d * 0.16;
+            active = true;
+          } else {
+            tween.sparkCur[i] = tween.sparkTgt[i];
+          }
+        }
+
+        renderTelemetryFrame();
+
+        if (active) {
+          tween.rafId = requestAnimationFrame(tickTelemetry);
+        } else {
+          tween.rafId = null;
+        }
+      }
+
+      function scheduleTelemetryTween() {
+        if (prefersReduced) {
+          for (const k of ['cpu', 'ram', 'temp', 'rx', 'tx']) {
+            if (tween[k].tgt !== null) tween[k].cur = tween[k].tgt;
+          }
+          tween.ceilCur = tween.ceilTgt;
+          tween.sparkCur = tween.sparkTgt.slice();
+          renderTelemetryFrame();
+          return;
+        }
+        if (!tween.rafId) {
+          tween.rafId = requestAnimationFrame(tickTelemetry);
+        }
+      }
+
+      function pushCpuSample(val) {
+        const clamped = Math.min(100, Math.max(0, val));
+        tween.sparkTgt.push(clamped);
+        if (tween.sparkCur.length === 0) {
+          tween.sparkCur.push(clamped);
+        } else {
+          // New right-edge sample eases smoothly from the prior reading height
+          tween.sparkCur.push(tween.sparkCur[tween.sparkCur.length - 1]);
+        }
+        if (tween.sparkTgt.length > MAX_CPU_SAMPLES) {
+          tween.sparkTgt.shift();
+          tween.sparkCur.shift();
+        }
+        tween.ceilTgt = Math.max(25, Math.max(...tween.sparkTgt) * 1.15);
       }
 
       function setStatus(state) {
@@ -707,118 +841,132 @@
         if (state === 'online') {
           if (els.streamStatus) {
             els.streamStatus.textContent = 'stream: live';
-            els.streamStatus.className = 'text-zinc-200 text-[10.5px]';
+            els.streamStatus.className = 'text-zinc-200 text-[10.5px] transition-colors duration-500';
           }
           if (els.pingPulse) els.pingPulse.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
-          if (els.pingDot) els.pingDot.className = 'relative inline-flex rounded-full h-2 w-2 bg-emerald-500';
+          if (els.pingDot) els.pingDot.className = 'relative inline-flex rounded-full h-2 w-2 bg-emerald-500 transition-colors duration-500';
           if (topDot) {
-            topDot.className = 'inline-block w-1.5 h-1.5 rounded-full bg-emerald-500/80 transition-colors duration-300';
+            topDot.className = 'inline-block w-1.5 h-1.5 rounded-full bg-emerald-500/80 transition-colors duration-500';
             topDot.title = 'PiCloud: live';
           }
         } else if (state === 'connecting') {
           if (els.streamStatus) {
             els.streamStatus.textContent = 'stream: connecting...';
-            els.streamStatus.className = 'text-amber-300 text-[10.5px]';
+            els.streamStatus.className = 'text-amber-300 text-[10.5px] transition-colors duration-500';
           }
           if (els.pingPulse) els.pingPulse.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
-          if (els.pingDot) els.pingDot.className = 'relative inline-flex rounded-full h-2 w-2 bg-amber-500';
+          if (els.pingDot) els.pingDot.className = 'relative inline-flex rounded-full h-2 w-2 bg-amber-500 transition-colors duration-500';
           if (topDot) {
-            topDot.className = 'inline-block w-1.5 h-1.5 rounded-full bg-amber-500/80 transition-colors duration-300';
+            topDot.className = 'inline-block w-1.5 h-1.5 rounded-full bg-amber-500/80 transition-colors duration-500';
             topDot.title = 'PiCloud: connecting...';
           }
         } else {
           if (els.streamStatus) {
             els.streamStatus.textContent = 'stream: offline (reconnecting)';
-            els.streamStatus.className = 'text-zinc-500 text-[10.5px]';
+            els.streamStatus.className = 'text-zinc-500 text-[10.5px] transition-colors duration-500';
           }
           if (els.pingPulse) els.pingPulse.className = 'hidden';
-          if (els.pingDot) els.pingDot.className = 'relative inline-flex rounded-full h-2 w-2 bg-zinc-600';
+          if (els.pingDot) els.pingDot.className = 'relative inline-flex rounded-full h-2 w-2 bg-zinc-600 transition-colors duration-500';
           if (topDot) {
-            topDot.className = 'inline-block w-1.5 h-1.5 rounded-full bg-zinc-600 transition-colors duration-300';
+            topDot.className = 'inline-block w-1.5 h-1.5 rounded-full bg-zinc-600 transition-colors duration-500';
             topDot.title = 'PiCloud: offline';
           }
         }
       }
 
-      function renderSplitMetric(el, primaryText, secondaryText, secondaryClass) {
-        el.textContent = '';
-        el.appendChild(document.createTextNode(primaryText + ' '));
-        const sub = document.createElement('span');
-        sub.className = secondaryClass;
-        sub.textContent = secondaryText;
-        el.appendChild(sub);
-      }
-
-      function renderNetworkMetric(el, arrow, value) {
-        el.textContent = '';
-        const icon = document.createElement('span');
-        icon.className = 'text-emerald-400/80';
-        icon.textContent = arrow;
-        el.appendChild(icon);
-        el.appendChild(document.createTextNode(' ' + value));
-      }
-
       function handleData(data) {
         try {
-          // Uptime
           if (data.uptime && els.uptime) {
             els.uptime.textContent = `uptime: ${data.uptime}`;
           }
 
-          // Node label
           if (data.hostname && els.nodeLabel) {
             els.nodeLabel.textContent = `// ${data.hostname} node`;
           }
 
-          // CPU + 30s Sparkline
-          if (els.cpuVal) {
+          if (els.cpuNum) {
             const cores = data.cores || 4;
             if (els.cpuLabel) els.cpuLabel.textContent = `CPU (${cores} Cores)`;
             const cpuPercent = typeof data.cpu === 'number' ? data.cpu : parseFloat(data.cpu) || 0;
-            renderSplitMetric(els.cpuVal, `${cpuPercent}%`, 'avg', 'text-zinc-500 text-[9px]');
-            updateSparkline(cpuPercent);
+            tween.cpu.hasDec = String(data.cpu).includes('.');
+            tween.cpu.tgt = cpuPercent;
+            if (tween.cpu.cur === null) tween.cpu.cur = cpuPercent;
+            pushCpuSample(cpuPercent);
           }
 
-          // RAM Usage
-          if (els.ramVal) {
+          if (els.ramNum) {
             if (data.ramDetails && data.ramDetails.totalMB && data.ramDetails.usedMB) {
-              const usedGB = (data.ramDetails.usedMB / 1024).toFixed(1);
+              const usedGB = data.ramDetails.usedMB / 1024;
               const totalGB = (data.ramDetails.totalMB / 1024).toFixed(1);
-              renderSplitMetric(els.ramVal, usedGB, `/ ${totalGB}GB`, 'text-zinc-500 text-[9px]');
+              tween.ram.tgt = usedGB;
+              tween.ram.decimals = 1;
+              tween.ram.suffix = '';
+              tween.ram.unit = `/ ${totalGB}GB`;
+              if (tween.ram.cur === null) tween.ram.cur = usedGB;
             } else if (data.ram !== undefined) {
-              renderSplitMetric(els.ramVal, `${data.ram}%`, 'used', 'text-zinc-500 text-[9px]');
+              const ramPct = parseFloat(data.ram) || 0;
+              tween.ram.tgt = ramPct;
+              tween.ram.decimals = 0;
+              tween.ram.suffix = '%';
+              tween.ram.unit = 'used';
+              if (tween.ram.cur === null) tween.ram.cur = ramPct;
             }
           }
 
-          // Thermal
           if (els.tempVal && data.temp) {
             const temp = parseFloat(data.temp);
             if (!Number.isNaN(temp)) {
               let colorClass = 'text-emerald-400';
               if (temp >= 75) colorClass = 'text-rose-400';
               else if (temp >= 60) colorClass = 'text-amber-400';
-              els.tempVal.className = `${colorClass} font-medium text-[10.5px] mt-0.5 tabular-nums`;
-              els.tempVal.textContent = `${temp.toFixed(1)}°C`;
+              els.tempVal.className = `${colorClass} font-medium text-[10.5px] mt-0.5 tabular-nums transition-colors duration-500 ease-out`;
+              tween.temp.tgt = temp;
+              if (tween.temp.cur === null) tween.temp.cur = temp;
             }
           }
 
-          // PM2 Services
-          if (els.servicesVal && data.pm2 && data.pm2.summary) {
+          if (els.servicesNum && data.pm2 && data.pm2.summary) {
             const s = data.pm2.summary;
             const online = s.online ?? s.total;
             const total = s.total ?? online;
-            if (s.errored && s.errored > 0) {
-              renderSplitMetric(els.servicesVal, `${online}/${total}`, `${s.errored} errored`, 'text-rose-400 text-[9px]');
-            } else {
-              renderSplitMetric(els.servicesVal, `${online}/${total}`, 'healthy', 'text-emerald-400 text-[9px]');
+            els.servicesNum.textContent = `${online}/${total}`;
+            if (els.servicesState) {
+              if (s.errored && s.errored > 0) {
+                els.servicesState.className = 'text-rose-400 text-[9px] transition-colors duration-500';
+                els.servicesState.textContent = `${s.errored} errored`;
+              } else {
+                els.servicesState.className = 'text-emerald-400 text-[9px] transition-colors duration-500';
+                els.servicesState.textContent = 'healthy';
+              }
             }
           }
 
-          // Network I/O
           if (data.network) {
-            if (els.rx && data.network.rxFormatted) renderNetworkMetric(els.rx, '↓', data.network.rxFormatted);
-            if (els.tx && data.network.txFormatted) renderNetworkMetric(els.tx, '↑', data.network.txFormatted);
+            if (els.rxNum && data.network.rxFormatted) {
+              const rxB = parseBytesRate(data.network.rxFormatted);
+              if (rxB !== null) {
+                tween.rx.tgt = rxB;
+                if (tween.rx.cur === null) tween.rx.cur = rxB;
+              } else {
+                tween.rx.cur = null;
+                tween.rx.tgt = null;
+                tween.rx.raw = data.network.rxFormatted;
+              }
+            }
+            if (els.txNum && data.network.txFormatted) {
+              const txB = parseBytesRate(data.network.txFormatted);
+              if (txB !== null) {
+                tween.tx.tgt = txB;
+                if (tween.tx.cur === null) tween.tx.cur = txB;
+              } else {
+                tween.tx.cur = null;
+                tween.tx.tgt = null;
+                tween.tx.raw = data.network.txFormatted;
+              }
+            }
           }
+
+          scheduleTelemetryTween();
         } catch (err) {
           console.warn('Error rendering telemetry update', err);
         }
