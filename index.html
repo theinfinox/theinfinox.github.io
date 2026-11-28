@@ -36,60 +36,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
 
-  <style>
-    @layer base {
-      html {
-        font-size: 13.5px;
-        scroll-behavior: smooth;
-      }
-      html, body {
-        margin: 0;
-        padding: 0;
-        background-color: #09090b;
-        color: #d4d4d8;
-      }
-      body {
-        overscroll-behavior: none;
-      }
-      a:focus-visible, button:focus-visible {
-        outline: 1px solid #71717a;
-        outline-offset: 2px;
-        border-radius: 2px;
-      }
-      .tabular-nums {
-        font-variant-numeric: tabular-nums;
-      }
-      summary::-webkit-details-marker {
-        display: none;
-      }
-      summary {
-        list-style: none;
-      }
-    }
-    ::-webkit-scrollbar {
-      display: none;
-    }
-  </style>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          fontFamily: {
-            mono: ["JetBrains Mono", "monospace"]
-          },
-          colors: {
-            bg: "#09090b",
-            card: "#121215",
-            dim: "#71717a",
-            muted: "#a1a1aa",
-            borderMuted: "#27272a"
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Pre-compiled Static Production CSS (Zero Runtime CDN Overhead) -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body class="bg-[#09090b] font-mono text-zinc-300 min-h-screen selection:bg-zinc-800 selection:text-white antialiased">
   <!-- Understated Minimalist Top Bar -->

@@ -1,8 +1,8 @@
 [build]
   # Publish the repository root containing index.html and assets
   publish = "."
-  # Static HTML site - no build step required
-  command = "echo 'Static HTML site — no build step required'"
+  # Compile static Tailwind CSS
+  command = "npm run build"
 
 [build.environment]
   # Disable Netlify's automatic Next.js runtime plugin and .next directory check
