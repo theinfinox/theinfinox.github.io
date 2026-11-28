@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./index.html", "./legacy/**/*.html"],
+  content: ["./index.html"],
   darkMode: "class",
   theme: {
     extend: {
@@ -33,6 +33,8 @@ module.exports = {
     'bg-emerald-500/80',
     'bg-amber-500/80',
     'text-emerald-400/80',
+    'ring-1',
+    'ring-emerald-500/40',
     'hidden',
     'animate-ping',
     'tabular-nums'
