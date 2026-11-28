@@ -40,12 +40,12 @@
 </head>
 <body class="bg-[#09090b] font-mono text-zinc-300 min-h-screen selection:bg-zinc-800 selection:text-white antialiased">
   <!-- Responsive Layout: Single-Column Vertical Scroll on Mobile, Balanced Two-Column Split on Desktop -->
-  <div class="w-full max-w-[600px] lg:max-w-[1140px] mx-auto px-5 lg:px-8 pt-7 lg:pt-0 pb-12 lg:pb-0 lg:grid lg:grid-cols-[minmax(0,0.92fr)_44px_minmax(0,1.15fr)] lg:gap-x-6 lg:items-start">
+  <div class="print-stack w-full max-w-[600px] lg:max-w-[1140px] mx-auto px-5 lg:px-8 pt-7 lg:pt-0 pb-12 lg:pb-0 lg:grid lg:grid-cols-[minmax(0,0.92fr)_44px_minmax(0,1.15fr)] lg:gap-x-6 lg:items-start">
 
     <!-- LEFT PANE (Sticky on Desktop: Nav + Hero + Currently + Live Telemetry) -->
     <aside class="flex flex-col gap-7 lg:gap-5 lg:sticky lg:top-0 lg:py-8 lg:max-h-screen lg:overflow-y-auto no-scrollbar lg:self-start">
       <!-- Understated Minimalist Top Bar -->
-      <header class="flex items-center justify-between text-[11px] text-zinc-500 font-mono pb-0.5 lg:pb-1">
+      <header class="print:hidden flex items-center justify-between text-[11px] text-zinc-500 font-mono pb-0.5 lg:pb-1">
         <div class="flex items-center gap-3.5">
           <a class="text-zinc-200 hover:text-white transition-colors font-medium" href="#"><span class="text-emerald-500/80">~/</span>index</a>
           <a class="hover:text-zinc-300 transition-colors" href="#projects"><span class="text-emerald-500/80">~/</span>work</a>
@@ -53,7 +53,7 @@
           <a class="hover:text-zinc-300 transition-colors" href="mailto:hi@govindsr.me"><span class="text-emerald-500/80">~/</span>contact</a>
         </div>
         <div class="flex items-center gap-2.5">
-          <span class="tracking-tight text-zinc-400 font-mono text-[10px] tabular-nums" id="ist-clock">--:-- IST</span>
+          <span class="tracking-tight text-zinc-400 font-mono text-[10px] tabular-nums" id="ist-clock"><span id="ist-time">--:-- IST</span><span class="hidden sm:inline text-zinc-600" id="ist-delta"></span></span>
           <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500/80 transition-colors duration-300" id="top-status-dot" title="PiCloud: live"></span>
         </div>
       </header>
@@ -62,13 +62,13 @@
       <section class="flex flex-col gap-2.5">
         <div class="flex flex-col gap-1.5">
           <h1 class="text-[13.5px] text-zinc-100 font-medium tracking-tight pb-0.5">
-            Hi, I am <span class="relative inline-block whitespace-nowrap text-white">Govind S R.<svg aria-hidden="true" class="pointer-events-none absolute -bottom-1 left-0 w-full h-[6px] text-emerald-400/85" fill="none" preserveAspectRatio="none" viewBox="0 0 120 10"><path d="M2 7.5C28 2.5 58 2 82 5.5C98 7.8 110 4.5 118 3" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"></path></svg></span>
+            Hi, I am <span class="relative inline-block whitespace-nowrap text-white">Govind S R.<svg aria-hidden="true" class="print:hidden pointer-events-none absolute -bottom-1 left-0 w-full h-[6px] text-emerald-400/85" fill="none" preserveAspectRatio="none" viewBox="0 0 120 10"><path d="M2 7.5C28 2.5 58 2 82 5.5C98 7.8 110 4.5 118 3" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"></path></svg></span>
           </h1>
           <p class="text-[11px] text-zinc-400"><span class="text-zinc-200 underline decoration-wavy decoration-emerald-400/65 decoration-[1.5px] underline-offset-[3px]">Freelance Cloud Consultant</span> &amp; Hardware Enthusiast</p>
           <span class="text-[10px] text-zinc-500">Thiruvananthapuram, Kerala, India</span>
         </div>
-        <!-- Clean Human Contact Handles -->
-        <div class="flex items-center gap-2.5 text-[10.5px] text-zinc-400 pt-0.5 flex-wrap font-mono">
+        <!-- Clean Human Contact Handles (Screen) -->
+        <div class="print:hidden flex items-center gap-2.5 text-[10.5px] text-zinc-400 pt-0.5 flex-wrap font-mono">
           <a class="text-zinc-200 hover:text-white transition-colors flex items-center gap-0.5 underline decoration-wavy decoration-emerald-400/60 hover:decoration-emerald-400 decoration-[1.5px] underline-offset-[3px]" href="mailto:hi@govindsr.me">
             <span class="text-zinc-500">@</span>email
           </a>
@@ -80,6 +80,10 @@
           <a class="hover:text-white transition-colors flex items-center gap-0.5" href="https://linkedin.com/in/theinfinox" rel="noreferrer" target="_blank">
             <span class="text-zinc-600">in/</span>theinfinox
           </a>
+        </div>
+        <!-- Explicit Contact Coordinates (Print/PDF Only) -->
+        <div class="hidden print:block text-[9pt] text-zinc-600 font-mono pt-0.5">
+          hi@govindsr.me · github.com/theinfinox · linkedin.com/in/theinfinox · govindsr.me
         </div>
       </section>
 
@@ -98,7 +102,7 @@
       </section>
 
       <!-- PiCloud Live Telemetry Card (info.govindsr.me sync) -->
-      <section class="flex flex-col gap-2 scroll-mt-6 lg:scroll-mt-10" id="telemetry">
+      <section class="print:hidden flex flex-col gap-2 scroll-mt-6 lg:scroll-mt-10" id="telemetry">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-1.5">
             <h2 class="text-[10px] uppercase tracking-wider text-zinc-500 font-medium">SERVER TELEMETRY</h2>
@@ -123,9 +127,12 @@
           </div>
           <!-- Metrics Grid (4-across on tablet/wide mobile, clean 2x2 inside desktop sticky sidebar) -->
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-1.5 pt-0.5 text-[10px]">
-            <div class="flex flex-col bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60">
-              <span class="text-zinc-500 text-[9px] uppercase" id="telemetry-cpu-label">CPU (4 Cores)</span>
-              <span class="text-zinc-200 font-medium text-[10.5px] mt-0.5 tabular-nums" id="telemetry-cpu-val">--% <span class="text-zinc-500 text-[9px]">avg</span></span>
+            <div class="relative overflow-hidden flex flex-col bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60">
+              <svg aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-5 opacity-25 transition-opacity duration-300" id="cpu-sparkline-svg" preserveAspectRatio="none" viewBox="0 0 100 24">
+                <polyline fill="none" id="cpu-sparkline" points="" stroke="#34d399" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25"></polyline>
+              </svg>
+              <span class="relative z-10 text-zinc-500 text-[9px] uppercase" id="telemetry-cpu-label">CPU (4 Cores)</span>
+              <span class="relative z-10 text-zinc-200 font-medium text-[10.5px] mt-0.5 tabular-nums" id="telemetry-cpu-val">--% <span class="text-zinc-500 text-[9px]">avg</span></span>
             </div>
             <div class="flex flex-col bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60">
               <span class="text-zinc-500 text-[9px] uppercase">RAM Usage</span>
@@ -156,7 +163,7 @@
     </aside>
 
     <!-- CENTER DIVIDER (Desktop Only: Fixed-Length Vertically & Horizontally Centered Sine Trace) -->
-    <div aria-hidden="true" class="hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:items-center lg:justify-center pointer-events-none select-none">
+    <div aria-hidden="true" class="hidden lg:flex lg:print:hidden lg:sticky lg:top-0 lg:h-screen lg:items-center lg:justify-center pointer-events-none select-none">
       <svg class="w-[32px] h-[220px] overflow-visible" fill="none" id="scroll-sine-svg" viewBox="0 0 32 220">
         <defs>
           <linearGradient gradientUnits="userSpaceOnUse" id="sine-grad" x1="0" x2="0" y1="0" y2="220">
@@ -179,7 +186,7 @@
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-1.5">
           <h2 class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">CORE SYSTEMS &amp; ARCHITECTURE</h2>
-          <span class="text-[9px] px-1 py-[1px] rounded border border-zinc-800 bg-zinc-900/60 text-emerald-400 font-mono">primary</span>
+          <span class="text-[9px] px-1 py-[1px] rounded border border-zinc-800 bg-zinc-900/60 text-emerald-400 font-mono print:hidden">primary</span>
         </div>
         <span class="text-[10px] text-zinc-600 font-mono">09 core</span>
       </div>
@@ -197,7 +204,7 @@
               Smart College Management System backed by AWS SES &amp; PiCloud telemetry
             </p>
           </div>
-          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
         </a>
 
         <!-- Core 2: PiCloud -->
@@ -211,7 +218,7 @@
               Self-hosted server stack broadcasting live 1-Hz WebSocket hardware telemetry
             </p>
           </div>
-          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
         </a>
 
         <!-- Core 3: Transit Master -->
@@ -225,7 +232,7 @@
               Urban mobility NFC smart-card transit &amp; automated cloud ticketing architecture
             </p>
           </div>
-          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
         </a>
 
         <!-- Core 4: RINK Instruments Platform -->
@@ -239,7 +246,7 @@
               Research innovation portal &amp; automated Git data pipeline for Kerala Startup Mission
             </p>
           </div>
-          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
         </a>
 
         <!-- Core 5: Ente Photos Automated Installer -->
@@ -253,7 +260,7 @@
               Automated, production-hardened self-hosting suite for Ente Photos &amp; Auth
             </p>
           </div>
-          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
         </a>
 
         <!-- Core 6: ESP32 Attendance Hardware -->
@@ -267,7 +274,7 @@
               Embedded microcontroller logging client pairing RFID/NFC badges with cloud attendance
             </p>
           </div>
-          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
         </a>
 
         <!-- Core 7: LAN Media Controller -->
@@ -281,7 +288,7 @@
               Local network remote playback controller for workstation media systems
             </p>
           </div>
-          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
         </a>
 
         <!-- Core 8: Smart Drip Irrigation -->
@@ -295,7 +302,7 @@
               Automated agricultural irrigation controller with Google Assistant voice automation
             </p>
           </div>
-          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+          <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
         </a>
 
         <!-- Core 9: Customized Alexa -->
@@ -314,7 +321,7 @@
       </div>
 
       <!-- Vibe-Architectured & Micro-Apps (Differentiated collapsible fleet) -->
-      <details class="group flex flex-col gap-2 pt-1">
+      <details class="print:hidden group flex flex-col gap-2 pt-1">
         <summary class="flex items-center justify-between cursor-pointer list-none select-none text-[10px] uppercase tracking-wider text-zinc-500 font-medium hover:text-zinc-300 transition-colors">
           <div class="flex items-center gap-1.5">
             <span class="text-emerald-400/80 group-open:rotate-90 transition-transform font-mono inline-block">▸</span>
@@ -350,7 +357,7 @@
                 B.Tech exam schedule tracker with date modification and rewrite/supplementary planning
               </p>
             </div>
-            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
           </a>
 
           <!-- Vibe 3: KTU Fast Sync Results PWA -->
@@ -364,7 +371,7 @@
                 Offline-first fast sync engine for CGPA/SGPA computation, comeback projections, and grade forecasting
               </p>
             </div>
-            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
           </a>
 
           <!-- Vibe 4: BookMyShow Flash Tracker -->
@@ -378,7 +385,7 @@
                 Automated cinema seat availability discovery with WhatsApp flash alerts
               </p>
             </div>
-            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
           </a>
 
           <!-- Vibe 5: CertifyBulk -->
@@ -392,7 +399,7 @@
                 Zero-server client-side engine generating mass high-resolution event certificates locally in browser
               </p>
             </div>
-            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
           </a>
 
           <!-- Vibe 6: KTU CGPA Analyzer Extension -->
@@ -406,7 +413,7 @@
                 Browser extension that scrapes the university student portal to verify credits, CGPA, and backlog statistics
               </p>
             </div>
-            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
           </a>
 
           <!-- Vibe 7: Trip Notify -->
@@ -434,7 +441,7 @@
                 Offline-first demographic field survey and household census collection PWA
               </p>
             </div>
-            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono">↗</span>
+            <span class="text-[10px] text-zinc-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 font-mono print:hidden">↗</span>
           </a>
 
           <!-- Vibe 9: Live Broadcast Election OCR -->
@@ -469,14 +476,14 @@
     </section>
 
     <!-- Experience Timeline Section (Collapsible) -->
-    <details class="group flex flex-col gap-2">
+    <details class="print-expand group flex flex-col gap-2">
       <summary class="flex items-center justify-between cursor-pointer list-none select-none text-[10px] uppercase tracking-wider text-zinc-500 font-medium hover:text-zinc-300 transition-colors">
         <div class="flex items-center gap-1.5">
-          <span class="text-emerald-400/80 group-open:rotate-90 transition-transform font-mono inline-block">▸</span>
+          <span class="print:hidden text-emerald-400/80 group-open:rotate-90 transition-transform font-mono inline-block">▸</span>
           <span>EXPERIENCE</span>
         </div>
-        <span class="text-[9.5px] text-zinc-600 font-mono group-open:hidden">[+ 04 entries]</span>
-        <span class="text-[9.5px] text-zinc-600 font-mono hidden group-open:inline">[-]</span>
+        <span class="print:hidden text-[9.5px] text-zinc-600 font-mono group-open:hidden">[+ 04 entries]</span>
+        <span class="print:hidden text-[9.5px] text-zinc-600 font-mono hidden group-open:inline">[-]</span>
       </summary>
       <div class="flex flex-col gap-3 text-[10.5px] pt-1">
         <!-- Exp Item 1 -->
@@ -527,14 +534,14 @@
     </details>
 
     <!-- Skills Matrix Section (Collapsible) -->
-    <details class="group flex flex-col gap-2">
+    <details class="print-expand group flex flex-col gap-2">
       <summary class="flex items-center justify-between cursor-pointer list-none select-none text-[10px] uppercase tracking-wider text-zinc-500 font-medium hover:text-zinc-300 transition-colors">
         <div class="flex items-center gap-1.5">
-          <span class="text-emerald-400/80 group-open:rotate-90 transition-transform font-mono inline-block">▸</span>
+          <span class="print:hidden text-emerald-400/80 group-open:rotate-90 transition-transform font-mono inline-block">▸</span>
           <span>SKILLS MATRIX</span>
         </div>
-        <span class="text-[9.5px] text-zinc-600 font-mono group-open:hidden">[+ cloud, iot, tools]</span>
-        <span class="text-[9.5px] text-zinc-600 font-mono hidden group-open:inline">[-]</span>
+        <span class="print:hidden text-[9.5px] text-zinc-600 font-mono group-open:hidden">[+ cloud, iot, tools]</span>
+        <span class="print:hidden text-[9.5px] text-zinc-600 font-mono hidden group-open:inline">[-]</span>
       </summary>
       <div class="flex flex-col gap-2 text-[10.5px] pt-1">
         <div class="flex flex-col gap-0.5">
@@ -553,14 +560,14 @@
     </details>
 
     <!-- Education & Recognition Section (Collapsible) -->
-    <details class="group flex flex-col gap-2">
+    <details class="print-expand group flex flex-col gap-2">
       <summary class="flex items-center justify-between cursor-pointer list-none select-none text-[10px] uppercase tracking-wider text-zinc-500 font-medium hover:text-zinc-300 transition-colors">
         <div class="flex items-center gap-1.5">
-          <span class="text-emerald-400/80 group-open:rotate-90 transition-transform font-mono inline-block">▸</span>
+          <span class="print:hidden text-emerald-400/80 group-open:rotate-90 transition-transform font-mono inline-block">▸</span>
           <span>EDUCATION &amp; RECOGNITION</span>
         </div>
-        <span class="text-[9.5px] text-zinc-600 font-mono group-open:hidden">[+ b.tech, honors]</span>
-        <span class="text-[9.5px] text-zinc-600 font-mono hidden group-open:inline">[-]</span>
+        <span class="print:hidden text-[9.5px] text-zinc-600 font-mono group-open:hidden">[+ b.tech, honors]</span>
+        <span class="print:hidden text-[9.5px] text-zinc-600 font-mono hidden group-open:inline">[-]</span>
       </summary>
       <div class="flex flex-col gap-2.5 text-[10.5px] pt-1">
         <div class="flex flex-col gap-0.5">
@@ -585,7 +592,7 @@
       </div>
     </details>
       <!-- Quiet, Handcrafted Footer -->
-      <footer class="w-full border-t border-zinc-800/60 pt-6 mt-2">
+      <footer class="print:hidden w-full border-t border-zinc-800/60 pt-6 mt-2">
         <div class="flex items-center justify-between text-[10.5px] text-zinc-500 font-mono">
           <div class="flex items-center gap-2.5">
             <a class="hover:text-zinc-300 transition-colors" href="https://github.com/theinfinox" rel="noreferrer" target="_blank">github</a>
@@ -601,7 +608,7 @@
   </div>
 
   <script>
-    // Live IST Time Display
+    // Live IST Time Display + Visitor Timezone Delta
     function updateClock() {
       const now = new Date();
       const options = {
@@ -611,9 +618,29 @@
         hour12: false
       };
       const timeStr = new Intl.DateTimeFormat('en-GB', options).format(now);
-      const clockEl = document.getElementById('ist-clock');
-      if (clockEl) {
-        clockEl.textContent = `${timeStr} IST`;
+      const clockWrap = document.getElementById('ist-clock');
+      const timeEl = document.getElementById('ist-time');
+      const deltaEl = document.getElementById('ist-delta');
+
+      if (timeEl) {
+        timeEl.textContent = `${timeStr} IST`;
+      }
+
+      // IST is fixed UTC+330m; visitor local offset in minutes east of UTC is -getTimezoneOffset()
+      const deltaMins = 330 - (-now.getTimezoneOffset());
+      if (deltaEl && clockWrap) {
+        if (deltaMins === 0) {
+          deltaEl.textContent = '';
+          clockWrap.title = 'Local time matches Govind (IST / UTC+5:30)';
+        } else {
+          const sign = deltaMins > 0 ? '+' : '-';
+          const absM = Math.abs(deltaMins);
+          const hrs = Math.floor(absM / 60);
+          const mins = absM % 60;
+          const formatted = mins === 0 ? `${sign}${hrs}h` : mins === 30 ? `${sign}${hrs}.5h` : `${sign}${hrs}h${mins}m`;
+          deltaEl.textContent = ` (${formatted})`;
+          clockWrap.title = `Govind's local time (IST is ${formatted} from your clock)`;
+        }
       }
     }
     updateClock();
@@ -631,6 +658,8 @@
       let ws = null;
       let reconnectTimer = null;
       let backoffDelay = 2000;
+      const MAX_CPU_SAMPLES = 30;
+      const cpuSamples = [];
 
       const els = {
         pingPulse: document.getElementById('telemetry-ping-pulse'),
@@ -640,6 +669,8 @@
         uptime: document.getElementById('telemetry-uptime'),
         cpuLabel: document.getElementById('telemetry-cpu-label'),
         cpuVal: document.getElementById('telemetry-cpu-val'),
+        cpuSparkSvg: document.getElementById('cpu-sparkline-svg'),
+        cpuSpark: document.getElementById('cpu-sparkline'),
         ramVal: document.getElementById('telemetry-ram-val'),
         tempVal: document.getElementById('telemetry-temp-val'),
         servicesVal: document.getElementById('telemetry-services-val'),
@@ -647,8 +678,32 @@
         tx: document.getElementById('telemetry-tx')
       };
 
+      function updateSparkline(val) {
+        if (!els.cpuSpark) return;
+        const clamped = Math.min(100, Math.max(0, val));
+        cpuSamples.push(clamped);
+        if (cpuSamples.length > MAX_CPU_SAMPLES) {
+          cpuSamples.shift();
+        }
+        if (cpuSamples.length < 2) return;
+
+        // Normalize dynamically so low idle Pi loads (2-6%) still show subtle movement
+        const ceil = Math.max(25, Math.max(...cpuSamples) * 1.15);
+        const lastIdx = cpuSamples.length - 1;
+        const points = cpuSamples.map((v, i) => {
+          const x = (i / lastIdx) * 100;
+          const y = 22 - (v / ceil) * 19; // map into y=[3..22] inside 24px viewBox
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        els.cpuSpark.setAttribute('points', points);
+      }
+
       function setStatus(state) {
         const topDot = document.getElementById('top-status-dot');
+        window.dispatchEvent(new CustomEvent('picloud:status', { detail: { state } }));
+        if (els.cpuSparkSvg) {
+          els.cpuSparkSvg.style.opacity = state === 'online' ? '' : '0.1';
+        }
         if (state === 'online') {
           if (els.streamStatus) {
             els.streamStatus.textContent = 'stream: live';
@@ -715,12 +770,13 @@
             els.nodeLabel.textContent = `// ${data.hostname} node`;
           }
 
-          // CPU
+          // CPU + 30s Sparkline
           if (els.cpuVal) {
             const cores = data.cores || 4;
             if (els.cpuLabel) els.cpuLabel.textContent = `CPU (${cores} Cores)`;
             const cpuPercent = typeof data.cpu === 'number' ? data.cpu : parseFloat(data.cpu) || 0;
             renderSplitMetric(els.cpuVal, `${cpuPercent}%`, 'avg', 'text-zinc-500 text-[9px]');
+            updateSparkline(cpuPercent);
           }
 
           // RAM Usage
@@ -843,7 +899,7 @@
       });
     })();
 
-    // Centered Scroll-Driven Sine Wave Divider (Desktop)
+    // Centered Carrier-Linked & Scroll-Driven Sine Wave Divider (Desktop)
     (function initScrollSine() {
       const path = document.getElementById('scroll-sine-path');
       const midStop = document.getElementById('sine-grad-mid');
@@ -855,24 +911,26 @@
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       let virtualOffset = 0;
-      let targetScroll = (window.scrollY || 0) + virtualOffset;
+      let targetScroll = Math.max(0, window.scrollY || 0) + virtualOffset;
       let currentScroll = targetScroll;
       let activity = 0;
+      let carrierState = 'connecting';
+      let carrierTarget = 0.35;
+      let carrierCurrent = 0.35;
       let rafId = null;
 
-      function renderWave(scrollPos, act) {
-        // Phase propagates smoothly with scroll position
+      function renderWave(scrollPos, act, carrier) {
         const phase = scrollPos * 0.032;
-        // Rest amplitude: subtle 2.2px; smoothly blooms up to 8.8px during active scroll
-        const amp = 2.2 + act * 6.6;
-        // Frequency subtly expands from 2.25 to 3.1 cycles while scrolling
+        // Online holds calm 2.2px carrier wave; offline damps down to 0px flat probe line
+        const restAmp = 2.2 * carrier;
+        const scrollBloom = act * 6.6 * (0.15 + 0.85 * carrier);
+        const amp = restAmp + scrollBloom;
         const cycles = 2.25 + act * 0.85;
 
         let d = '';
         for (let i = 0; i <= SAMPLES; i++) {
           const t = i / SAMPLES;
           const y = t * H;
-          // Smooth bell taper at top and bottom so ends emerge from 0 without hard clip
           const envelope = Math.pow(Math.sin(Math.PI * t), 1.45);
           const x = CX + Math.sin(t * Math.PI * 2 * cycles - phase) * amp * envelope;
           d += (i === 0 ? 'M ' : ' L ') + x.toFixed(2) + ' ' + y.toFixed(1);
@@ -880,7 +938,16 @@
         path.setAttribute('d', d);
 
         if (midStop) {
-          midStop.setAttribute('stop-opacity', (0.38 + act * 0.44).toFixed(2));
+          if (carrierState === 'online') {
+            midStop.setAttribute('stop-color', '#34d399');
+            midStop.setAttribute('stop-opacity', (0.42 + act * 0.42).toFixed(2));
+          } else if (carrierState === 'connecting') {
+            midStop.setAttribute('stop-color', '#f59e0b');
+            midStop.setAttribute('stop-opacity', (0.32 + act * 0.2).toFixed(2));
+          } else {
+            midStop.setAttribute('stop-color', '#71717a');
+            midStop.setAttribute('stop-opacity', '0.25');
+          }
         }
       }
 
@@ -892,48 +959,77 @@
 
       function tick() {
         const diff = targetScroll - currentScroll;
-        // Smooth damped scroll lag
         currentScroll += diff * 0.09;
 
-        // Asymmetric ease-in / ease-out envelope for scroll velocity expansion
         const targetAct = Math.min(1, Math.abs(diff) / 85);
         const rate = targetAct > activity ? 0.14 : 0.045;
         activity += (targetAct - activity) * rate;
 
-        renderWave(currentScroll, activity);
+        const carrierDiff = carrierTarget - carrierCurrent;
+        carrierCurrent += carrierDiff * 0.08;
 
-        if (Math.abs(diff) > 0.1 || activity > 0.002) {
+        renderWave(currentScroll, activity, carrierCurrent);
+
+        if (Math.abs(diff) > 0.1 || activity > 0.002 || Math.abs(carrierDiff) > 0.003) {
           rafId = requestAnimationFrame(tick);
         } else {
           currentScroll = targetScroll;
           activity = 0;
-          renderWave(currentScroll, 0);
+          carrierCurrent = carrierTarget;
+          renderWave(currentScroll, 0, carrierCurrent);
           rafId = null;
         }
       }
 
       function onScroll() {
         if (prefersReduced) return;
-        targetScroll = (window.scrollY || 0) + virtualOffset;
+        targetScroll = Math.max(0, window.scrollY || 0) + virtualOffset;
         scheduleTick();
       }
 
       function onWheel(e) {
         if (prefersReduced || window.innerWidth < 1024) return;
-        // Allow gentle wave propagation on tall 1080p screens when all drawers are closed (no native scroll room)
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         if (maxScroll <= 4) {
           virtualOffset += e.deltaY * 0.45;
-          targetScroll = (window.scrollY || 0) + virtualOffset;
+          targetScroll = Math.max(0, window.scrollY || 0) + virtualOffset;
           scheduleTick();
         }
       }
 
-      renderWave(targetScroll, 0);
+      window.addEventListener('picloud:status', (e) => {
+        const nextState = (e.detail && e.detail.state) || 'offline';
+        carrierState = nextState;
+        carrierTarget = nextState === 'online' ? 1.0 : nextState === 'connecting' ? 0.35 : 0.0;
+        if (prefersReduced) {
+          carrierCurrent = carrierTarget;
+          renderWave(currentScroll, 0, carrierCurrent);
+        } else {
+          scheduleTick();
+        }
+      });
+
+      renderWave(targetScroll, 0, carrierCurrent);
       if (!prefersReduced) {
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('wheel', onWheel, { passive: true });
       }
+    })();
+
+    // Clean Print/PDF Mode: Auto-expand core CV drawers on beforeprint and restore on afterprint
+    (function initPrintMode() {
+      const expanders = Array.from(document.querySelectorAll('details.print-expand'));
+      if (!expanders.length) return;
+      let prevStates = [];
+      window.addEventListener('beforeprint', () => {
+        prevStates = expanders.map((d) => d.open);
+        expanders.forEach((d) => { d.open = true; });
+      });
+      window.addEventListener('afterprint', () => {
+        expanders.forEach((d, i) => {
+          if (prevStates[i] !== undefined) d.open = prevStates[i];
+        });
+      });
     })();
   </script>
 </body>

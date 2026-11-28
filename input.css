@@ -47,3 +47,51 @@
 ::-webkit-scrollbar {
   display: none;
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  html, body {
+    font-size: 9.5pt !important;
+    background: #ffffff !important;
+    color: #18181b !important;
+    line-height: 1.45 !important;
+  }
+  .print-stack {
+    display: block !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  aside, main {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  aside {
+    gap: 8pt !important;
+    margin-bottom: 10pt !important;
+    padding-bottom: 8pt !important;
+    border-bottom: 1px solid #d4d4d8 !important;
+  }
+  main {
+    gap: 11pt !important;
+  }
+  h1, h2, span, p, a {
+    color: #18181b !important;
+    text-decoration: none !important;
+  }
+  .text-zinc-400, .text-zinc-500, .text-zinc-600 {
+    color: #52525b !important;
+  }
+  .border-zinc-800\/60,
+  .divide-zinc-800\/60 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #e4e4e7 !important;
+  }
+  section, details, a.group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
