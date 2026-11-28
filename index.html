@@ -129,7 +129,14 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-1.5 pt-0.5 text-[10px]">
             <div class="relative overflow-hidden flex flex-col bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60 transition-colors duration-300">
               <svg aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-5 opacity-25 transition-opacity duration-500 ease-out" id="cpu-sparkline-svg" preserveAspectRatio="none" viewBox="0 0 100 24">
-                <path d="" fill="none" id="cpu-sparkline" stroke="#34d399" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25"></path>
+                <defs>
+                  <linearGradient gradientUnits="userSpaceOnUse" id="spark-fill-grad" x1="0" x2="0" y1="0" y2="24">
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.22"></stop>
+                    <stop offset="100%" stop-color="#34d399" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="" fill="url(#spark-fill-grad)" id="cpu-sparkline-area"></path>
+                <path d="" fill="none" id="cpu-sparkline" stroke="#34d399" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"></path>
               </svg>
               <span class="relative z-10 text-zinc-500 text-[9px] uppercase" id="telemetry-cpu-label">CPU (4 Cores)</span>
               <span class="relative z-10 text-zinc-200 font-medium text-[10.5px] mt-0.5 tabular-nums transition-colors duration-300" id="telemetry-cpu-val"><span id="telemetry-cpu-num">--%</span> <span class="text-zinc-500 text-[9px]">avg</span></span>
@@ -671,6 +678,7 @@
         cpuNum: document.getElementById('telemetry-cpu-num'),
         cpuSparkSvg: document.getElementById('cpu-sparkline-svg'),
         cpuSpark: document.getElementById('cpu-sparkline'),
+        cpuSparkArea: document.getElementById('cpu-sparkline-area'),
         ramNum: document.getElementById('telemetry-ram-num'),
         ramUnit: document.getElementById('telemetry-ram-unit'),
         tempVal: document.getElementById('telemetry-temp-val'),
@@ -682,6 +690,10 @@
 
       const tween = {
         rafId: null,
+        lastRafTs: 0,
+        lastPacketTs: 0,
+        streamIntervalMs: 1000,
+        shiftFrac: 0,
         cpu: { cur: null, tgt: null, hasDec: false },
         ram: { cur: null, tgt: null, decimals: 1, unit: '/ 4.0GB', suffix: '' },
         temp: { cur: null, tgt: null },
@@ -711,22 +723,38 @@
         return `${(bytes / 1048576).toFixed(2)} MB/s`;
       }
 
-      function buildSmoothSparkPath(vals, ceil) {
+      function clampY(y) {
+        return Math.min(22, Math.max(2, y));
+      }
+
+      function buildSmoothSparkPaths(vals, ceil, shiftFrac) {
         const len = vals.length;
-        if (len < 2) return '';
+        if (len < 2) return { line: '', area: '' };
+        // Keep constant slot pitch dx across 28 visible intervals so new samples scroll smoothly from right
+        const dx = 100 / (MAX_CPU_SAMPLES - 2);
         const pts = vals.map((v, i) => ({
-          x: (i / (len - 1)) * 100,
-          y: 22 - (v / ceil) * 19
+          x: (i - 1 + shiftFrac) * dx,
+          y: clampY(22 - (v / ceil) * 19)
         }));
-        let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-        for (let i = 1; i < pts.length - 1; i++) {
-          const midX = (pts[i].x + pts[i + 1].x) * 0.5;
-          const midY = (pts[i].y + pts[i + 1].y) * 0.5;
-          d += ` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${midX.toFixed(1)} ${midY.toFixed(1)}`;
+
+        let line = `M ${pts[0].x.toFixed(2)} ${pts[0].y.toFixed(2)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[Math.max(0, i - 1)];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[Math.min(pts.length - 1, i + 2)];
+
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = clampY(p1.y + (p2.y - p0.y) / 6);
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = clampY(p2.y - (p3.y - p1.y) / 6);
+
+          line += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
         }
+        const first = pts[0];
         const last = pts[pts.length - 1];
-        d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
-        return d;
+        const area = `${line} L ${last.x.toFixed(2)} 24 L ${first.x.toFixed(2)} 24 Z`;
+        return { line, area };
       }
 
       function renderTelemetryFrame() {
@@ -751,32 +779,49 @@
           else if (tween.tx.raw) els.txNum.textContent = tween.tx.raw;
         }
         if (els.cpuSpark && tween.sparkCur.length >= 2) {
-          els.cpuSpark.setAttribute('d', buildSmoothSparkPath(tween.sparkCur, tween.ceilCur));
+          const paths = buildSmoothSparkPaths(tween.sparkCur, tween.ceilCur, tween.shiftFrac);
+          els.cpuSpark.setAttribute('d', paths.line);
+          if (els.cpuSparkArea) {
+            els.cpuSparkArea.setAttribute('d', paths.area);
+          }
         }
       }
 
-      function stepScalar(obj, rate, eps) {
+      function stepScalar(obj, alpha, eps) {
         if (obj.tgt === null || obj.cur === null) return false;
         const diff = obj.tgt - obj.cur;
         if (Math.abs(diff) > eps) {
-          obj.cur += diff * rate;
+          obj.cur += diff * alpha;
           return true;
         }
         obj.cur = obj.tgt;
         return false;
       }
 
-      function tickTelemetry() {
+      function tickTelemetry(now) {
+        const dt = tween.lastRafTs ? Math.min(0.05, (now - tween.lastRafTs) / 1000) : 0.016;
+        tween.lastRafTs = now;
+
+        const alpha = 1 - Math.exp(-9.0 * dt);
+        const sparkAlpha = 1 - Math.exp(-6.5 * dt);
+
         let active = false;
-        active = stepScalar(tween.cpu, 0.14, 0.05) || active;
-        active = stepScalar(tween.ram, 0.14, 0.01) || active;
-        active = stepScalar(tween.temp, 0.12, 0.02) || active;
-        active = stepScalar(tween.rx, 0.14, 1) || active;
-        active = stepScalar(tween.tx, 0.14, 1) || active;
+        active = stepScalar(tween.cpu, alpha, 0.05) || active;
+        active = stepScalar(tween.ram, alpha, 0.01) || active;
+        active = stepScalar(tween.temp, alpha, 0.02) || active;
+        active = stepScalar(tween.rx, alpha, 1) || active;
+        active = stepScalar(tween.tx, alpha, 1) || active;
+
+        if (tween.shiftFrac > 0.001) {
+          tween.shiftFrac = Math.max(0, tween.shiftFrac - (dt * 1000) / tween.streamIntervalMs);
+          active = true;
+        } else {
+          tween.shiftFrac = 0;
+        }
 
         const ceilDiff = tween.ceilTgt - tween.ceilCur;
         if (Math.abs(ceilDiff) > 0.05) {
-          tween.ceilCur += ceilDiff * 0.12;
+          tween.ceilCur += ceilDiff * (1 - Math.exp(-6.0 * dt));
           active = true;
         } else {
           tween.ceilCur = tween.ceilTgt;
@@ -784,8 +829,8 @@
 
         for (let i = 0; i < tween.sparkTgt.length; i++) {
           const d = tween.sparkTgt[i] - tween.sparkCur[i];
-          if (Math.abs(d) > 0.05) {
-            tween.sparkCur[i] += d * 0.16;
+          if (Math.abs(d) > 0.03) {
+            tween.sparkCur[i] += d * sparkAlpha;
             active = true;
           } else {
             tween.sparkCur[i] = tween.sparkTgt[i];
@@ -797,6 +842,7 @@
         if (active) {
           tween.rafId = requestAnimationFrame(tickTelemetry);
         } else {
+          tween.lastRafTs = 0;
           tween.rafId = null;
         }
       }
@@ -806,29 +852,42 @@
           for (const k of ['cpu', 'ram', 'temp', 'rx', 'tx']) {
             if (tween[k].tgt !== null) tween[k].cur = tween[k].tgt;
           }
+          tween.shiftFrac = 0;
           tween.ceilCur = tween.ceilTgt;
           tween.sparkCur = tween.sparkTgt.slice();
           renderTelemetryFrame();
           return;
         }
         if (!tween.rafId) {
+          tween.lastRafTs = performance.now();
           tween.rafId = requestAnimationFrame(tickTelemetry);
         }
       }
 
       function pushCpuSample(val) {
         const clamped = Math.min(100, Math.max(0, val));
-        tween.sparkTgt.push(clamped);
-        if (tween.sparkCur.length === 0) {
-          tween.sparkCur.push(clamped);
+        const now = performance.now();
+
+        if (tween.sparkTgt.length === 0) {
+          // Pre-fill initial buffer at v0 so trace spans smoothly from first packet
+          for (let i = 0; i < MAX_CPU_SAMPLES; i++) {
+            tween.sparkTgt.push(clamped);
+            tween.sparkCur.push(clamped);
+          }
+          tween.shiftFrac = 0;
         } else {
-          // New right-edge sample eases smoothly from the prior reading height
-          tween.sparkCur.push(tween.sparkCur[tween.sparkCur.length - 1]);
-        }
-        if (tween.sparkTgt.length > MAX_CPU_SAMPLES) {
+          if (tween.lastPacketTs > 0) {
+            const elapsed = Math.min(1800, Math.max(600, now - tween.lastPacketTs));
+            tween.streamIntervalMs += (elapsed - tween.streamIntervalMs) * 0.25;
+          }
+          // Shift window left by 1 slot and compensate with shiftFrac = 1 so X position stays seamless
           tween.sparkTgt.shift();
           tween.sparkCur.shift();
+          tween.sparkTgt.push(clamped);
+          tween.sparkCur.push(tween.sparkCur[tween.sparkCur.length - 1]);
+          tween.shiftFrac = 1.0;
         }
+        tween.lastPacketTs = now;
         tween.ceilTgt = Math.max(25, Math.max(...tween.sparkTgt) * 1.15);
       }
 
