@@ -615,8 +615,8 @@
   </div>
 
   <!-- Precision Terminal Reticle Cursor (Desktop Fine Pointer Only) -->
-  <div aria-hidden="true" class="print:hidden pointer-events-none fixed left-0 top-0 z-[9998] w-[18px] h-[18px] rounded-[3px] border border-zinc-500/45 opacity-0 transition-[opacity,border-color,background-color] duration-200 will-change-transform" id="cursor-ring"></div>
-  <div aria-hidden="true" class="print:hidden pointer-events-none fixed left-0 top-0 z-[9999] w-1 h-1 rounded-[1px] bg-emerald-400 opacity-0 transition-opacity duration-150 will-change-transform" id="cursor-dot"></div>
+  <div aria-hidden="true" class="print:hidden pointer-events-none fixed left-0 top-0 z-[9998] w-[12px] h-[12px] rounded-full border border-zinc-500/45 opacity-0 transition-[opacity,border-color,background-color] duration-200 will-change-transform" id="cursor-ring"></div>
+  <div aria-hidden="true" class="print:hidden pointer-events-none fixed left-0 top-0 z-[9999] w-[3px] h-[3px] rounded-full bg-emerald-400 opacity-0 transition-opacity duration-150 will-change-transform" id="cursor-dot"></div>
 
   <script>
     // Live IST Time Display + Visitor Timezone Delta
@@ -1276,7 +1276,7 @@
           ring.classList.remove('border-emerald-400/75', 'bg-emerald-400/[0.06]');
           ring.classList.add('border-zinc-500/45');
         }
-        scaleTgt = isDown ? 0.78 : isHover ? 1.4 : 1;
+        scaleTgt = isDown ? 0.75 : isHover ? 1.35 : 1;
         scheduleTick();
       }
 
@@ -1295,7 +1295,7 @@
         ringY += dy * posAlpha;
         scaleCur += ds * scaleAlpha;
 
-        ring.style.transform = `translate3d(${(ringX - 9).toFixed(2)}px, ${(ringY - 9).toFixed(2)}px, 0) scale(${scaleCur.toFixed(3)})`;
+        ring.style.transform = `translate3d(${(ringX - 6).toFixed(2)}px, ${(ringY - 6).toFixed(2)}px, 0) scale(${scaleCur.toFixed(3)})`;
 
         if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1 || Math.abs(ds) > 0.005) {
           rafId = requestAnimationFrame(tick);
@@ -1303,7 +1303,7 @@
           ringX = mouseX;
           ringY = mouseY;
           scaleCur = scaleTgt;
-          ring.style.transform = `translate3d(${(ringX - 9).toFixed(2)}px, ${(ringY - 9).toFixed(2)}px, 0) scale(${scaleCur.toFixed(3)})`;
+          ring.style.transform = `translate3d(${(ringX - 6).toFixed(2)}px, ${(ringY - 6).toFixed(2)}px, 0) scale(${scaleCur.toFixed(3)})`;
           lastTs = 0;
           rafId = null;
         }
@@ -1358,7 +1358,7 @@
           document.documentElement.classList.add('custom-cursor');
         }
 
-        dot.style.transform = `translate3d(${mouseX - 2}px, ${mouseY - 2}px, 0)`;
+        dot.style.transform = `translate3d(${mouseX - 1.5}px, ${mouseY - 1.5}px, 0)`;
         show();
 
         const hoveringInteractive = Boolean(e.target && e.target.closest && e.target.closest(INTERACTIVE));
