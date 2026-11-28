@@ -48,6 +48,13 @@
   display: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor,
+  html.custom-cursor * {
+    cursor: none !important;
+  }
+}
+
 @media print {
   @page {
     size: A4;

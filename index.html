@@ -614,6 +614,10 @@
     </main>
   </div>
 
+  <!-- Precision Terminal Reticle Cursor (Desktop Fine Pointer Only) -->
+  <div aria-hidden="true" class="print:hidden pointer-events-none fixed left-0 top-0 z-[9998] w-[18px] h-[18px] rounded-[3px] border border-zinc-500/45 opacity-0 transition-[opacity,border-color,background-color] duration-200 will-change-transform" id="cursor-ring"></div>
+  <div aria-hidden="true" class="print:hidden pointer-events-none fixed left-0 top-0 z-[9999] w-1 h-1 rounded-[1px] bg-emerald-400 opacity-0 transition-opacity duration-150 will-change-transform" id="cursor-dot"></div>
+
   <script>
     // Live IST Time Display + Visitor Timezone Delta
     function updateClock() {
@@ -1237,6 +1241,149 @@
           if (prevStates[i] !== undefined) d.open = prevStates[i];
         });
       });
+    })();
+
+    // Obsidian Terminal Precision Reticle Cursor (Fine Pointer Desktop Only)
+    (function initCustomCursor() {
+      const dot = document.getElementById('cursor-dot');
+      const ring = document.getElementById('cursor-ring');
+      if (!dot || !ring) return;
+
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!finePointer.matches || reducedMotion.matches) return;
+
+      let enabled = false;
+      let visible = false;
+      let mouseX = -100;
+      let mouseY = -100;
+      let ringX = -100;
+      let ringY = -100;
+      let scaleCur = 1;
+      let scaleTgt = 1;
+      let isHover = false;
+      let isDown = false;
+      let rafId = null;
+      let lastTs = 0;
+
+      const INTERACTIVE = 'a, button, summary, [role="button"], input, textarea, select';
+
+      function updateRingStyle() {
+        if (isHover) {
+          ring.classList.remove('border-zinc-500/45');
+          ring.classList.add('border-emerald-400/75', 'bg-emerald-400/[0.06]');
+        } else {
+          ring.classList.remove('border-emerald-400/75', 'bg-emerald-400/[0.06]');
+          ring.classList.add('border-zinc-500/45');
+        }
+        scaleTgt = isDown ? 0.78 : isHover ? 1.4 : 1;
+        scheduleTick();
+      }
+
+      function tick(now) {
+        const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 0.016;
+        lastTs = now;
+
+        const posAlpha = 1 - Math.exp(-20 * dt);
+        const scaleAlpha = 1 - Math.exp(-18 * dt);
+
+        const dx = mouseX - ringX;
+        const dy = mouseY - ringY;
+        const ds = scaleTgt - scaleCur;
+
+        ringX += dx * posAlpha;
+        ringY += dy * posAlpha;
+        scaleCur += ds * scaleAlpha;
+
+        ring.style.transform = `translate3d(${(ringX - 9).toFixed(2)}px, ${(ringY - 9).toFixed(2)}px, 0) scale(${scaleCur.toFixed(3)})`;
+
+        if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1 || Math.abs(ds) > 0.005) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          ringX = mouseX;
+          ringY = mouseY;
+          scaleCur = scaleTgt;
+          ring.style.transform = `translate3d(${(ringX - 9).toFixed(2)}px, ${(ringY - 9).toFixed(2)}px, 0) scale(${scaleCur.toFixed(3)})`;
+          lastTs = 0;
+          rafId = null;
+        }
+      }
+
+      function scheduleTick() {
+        if (!rafId && visible) {
+          lastTs = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function show() {
+        if (!visible) {
+          visible = true;
+          dot.style.opacity = '1';
+          ring.style.opacity = '1';
+        }
+      }
+
+      function hide() {
+        if (visible) {
+          visible = false;
+          dot.style.opacity = '0';
+          ring.style.opacity = '0';
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+            lastTs = 0;
+          }
+        }
+      }
+
+      function disableForTouch() {
+        enabled = false;
+        hide();
+        document.documentElement.classList.remove('custom-cursor');
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') {
+          if (enabled) disableForTouch();
+          return;
+        }
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        if (!enabled) {
+          enabled = true;
+          ringX = mouseX;
+          ringY = mouseY;
+          document.documentElement.classList.add('custom-cursor');
+        }
+
+        dot.style.transform = `translate3d(${mouseX - 2}px, ${mouseY - 2}px, 0)`;
+        show();
+
+        const hoveringInteractive = Boolean(e.target && e.target.closest && e.target.closest(INTERACTIVE));
+        if (hoveringInteractive !== isHover) {
+          isHover = hoveringInteractive;
+          updateRingStyle();
+        } else {
+          scheduleTick();
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' || !enabled) return;
+        isDown = true;
+        updateRingStyle();
+      }, { passive: true });
+
+      window.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'touch' || !enabled) return;
+        isDown = false;
+        updateRingStyle();
+      }, { passive: true });
+
+      document.documentElement.addEventListener('mouseleave', hide, { passive: true });
+      window.addEventListener('blur', hide, { passive: true });
     })();
   </script>
 </body>
